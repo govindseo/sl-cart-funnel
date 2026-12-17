@@ -1,0 +1,1395 @@
+{
+ "exportFormatVersion": 2,
+ "exportTime": "2026-12-01 21:00:00",
+ "containerVersion": {
+  "path": "accounts/0/containers/0/versions/0",
+  "accountId": "0",
+  "containerId": "0",
+  "containerVersionId": "0",
+  "container": {
+   "accountId": "0",
+   "containerId": "0",
+   "name": "SL Cart Funnel",
+   "publicId": "GTM-XXXXXXX",
+   "usageContext": [
+    "WEB"
+   ]
+  },
+  "tag": [
+   {
+    "tagId": "40",
+    "name": "GA4 - Google tag",
+    "type": "googtag",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "tagId",
+      "value": "{{GA4 Measurement ID}}"
+     },
+     {
+      "type": "LIST",
+      "key": "configSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "send_page_view"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "true"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "user_id"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - user_id}}"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventSettingsVariable",
+      "value": "{{GA4 - Shared event settings}}"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479573"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "Loads GA4 on every page (Initialization). Same measurement ID as before, so old data continues."
+   },
+   {
+    "tagId": "41",
+    "name": "GA4 - Ecommerce events",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "{{Event}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "{{GA4 Measurement ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventSettingsVariable",
+      "value": "{{GA4 - Shared event settings}}"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "true"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "getEcommerceDataFrom",
+      "value": "dataLayer"
+     }
+    ],
+    "firingTriggerId": [
+     "36"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "All GA4 ecommerce events pushed by the SL DataLayer code in the child theme."
+   },
+   {
+    "tagId": "42",
+    "name": "GA4 - Engagement events",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "{{Event}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "{{GA4 Measurement ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventSettingsVariable",
+      "value": "{{GA4 - Shared event settings}}"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "link_url"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.link_url}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "link_text"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.link_text}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "click_location"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.click_location}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "chat_trigger"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.chat_trigger}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "chip_text"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.chip_text}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "message_number"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.message_number}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "item_name"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.item_name}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "item_id"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.item_id}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "button_text"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.button_text}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "form_id"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.form_id}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "form_name"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.form_name}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "lead_source"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.lead_source}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "method"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.method}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "error_message"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.error_message}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "offer_name"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.offer_name}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "offer_action"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.offer_action}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "search_term"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - ep.search_term}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "37"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "Contact clicks, chat, leads, login/sign_up, checkout errors, offers, quick view, compare, search clicks."
+   },
+   {
+    "tagId": "43",
+    "name": "GA4 - Lead - Smart Chat",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "generate_lead"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "{{GA4 Measurement ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventSettingsVariable",
+      "value": "{{GA4 - Shared event settings}}"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "lead_source"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "chat"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "form_name"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "sl_smart_chat"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "form_id"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - chat form type}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "38"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "SEO Lands Smart Chat already pushes seolsc_lead when a visitor submits the chat lead form."
+   },
+   {
+    "tagId": "44",
+    "name": "GA4 - Scroll 25/50/75",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "scroll"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "{{GA4 Measurement ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventSettingsVariable",
+      "value": "{{GA4 - Shared event settings}}"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "percent_scrolled"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{Scroll Depth Threshold}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "39"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "GA4 enhanced measurement already sends scroll at 90%."
+   },
+   {
+    "tagId": "45",
+    "name": "Meta Pixel - Base (PageView)",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\nfbq('init','__PIXEL_ID__');\nfbq('track','PageView');\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "Moved from the old container GTM-XXXXXXX."
+   },
+   {
+    "tagId": "47",
+    "name": "Meta Pixel - Ecommerce & lead events",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n(function(){\n  if (!window.fbq) return;\n  var ev = {{Event}}, e = {{DLV - ecommerce}} || {}, s = {{DLV - slcf}} || {}, leadId = {{DLV - ep.event_id}};\n  var map = {view_item:'ViewContent', add_to_cart:'AddToCart', add_to_wishlist:'AddToWishlist',\n             begin_checkout:'InitiateCheckout', add_payment_info:'AddPaymentInfo',\n             purchase:'Purchase', generate_lead:'Lead', seolsc_lead:'Lead'};\n  var name = map[ev]; if (!name) return;\n  var items = e.items || [], data = {};\n  if (name !== 'Lead') {\n    data = {currency: e.currency || 'INR', value: e.value || 0, content_type: 'product',\n      content_ids: items.map(function(i){ return String(i.item_id); }),\n      contents: items.map(function(i){ return {id: String(i.item_id), quantity: i.quantity || 1}; }),\n      num_items: items.reduce(function(n, i){ return n + (i.quantity || 1); }, 0)};\n  }\n  // Funnel details from SL Cart Funnel (same fields the Conversions API sends).\n  if (name === 'Purchase') { data.order_source = e.order_source || s.order_source || 'store'; }\n  var fn = e.funnel_name || s.funnel_name;\n  if (fn) { data.funnel_name = fn; data.funnel_id = String(e.funnel_id || s.funnel_id || ''); }\n  // Same event id as the server, so Meta counts each sale or form lead once.\n  var eid = name === 'Purchase' && e.transaction_id ? 'order_' + e.transaction_id : (name === 'Lead' && leadId ? leadId : '');\n  fbq('track', name, data, eid ? {eventID: eid} : {});\n})();\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "46"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "notes": "Sends ViewContent, AddToCart, InitiateCheckout, AddPaymentInfo, Purchase and Lead to the same pixel."
+   }
+  ],
+  "trigger": [
+   {
+    "triggerId": "36",
+    "name": "CE - GA4 ecommerce events",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(view_item_list|select_item|view_item|add_to_cart|remove_from_cart|view_cart|begin_checkout|add_shipping_info|add_payment_info|purchase|add_to_wishlist)$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "triggerId": "37",
+    "name": "CE - GA4 engagement events",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(email_click|phone_click|whatsapp_click|social_click|chat_open|chat_close|chat_teaser_close|chat_message_sent|chat_quick_reply|chat_product_click|generate_lead|login|sign_up|checkout_error|order_bump_add|order_bump_remove|pre_checkout_offer|add_to_compare|quick_view|search_result_click)$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "triggerId": "38",
+    "name": "CE - Smart Chat lead (seolsc_lead)",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^seolsc_lead$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "triggerId": "39",
+    "name": "Scroll - 25/50/75%",
+    "type": "SCROLL_DEPTH",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "verticalThresholdOn",
+      "value": "true"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "verticalThresholdUnits",
+      "value": "PERCENT"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "verticalThresholdsPercent",
+      "value": "25,50,75"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "horizontalThresholdOn",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "triggerStartOption",
+      "value": "WINDOW_LOAD"
+     }
+    ]
+   },
+   {
+    "triggerId": "46",
+    "name": "CE - Meta events",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(view_item|add_to_cart|add_to_wishlist|begin_checkout|add_payment_info|purchase|generate_lead|seolsc_lead)$"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "variable": [
+   {
+    "variableId": "10",
+    "name": "GA4 Measurement ID",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "__GA4_ID__"
+     }
+    ]
+   },
+   {
+    "variableId": "11",
+    "name": "DLV - page_type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "page_type"
+     }
+    ]
+   },
+   {
+    "variableId": "12",
+    "name": "DLV - user_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "user_id"
+     }
+    ]
+   },
+   {
+    "variableId": "13",
+    "name": "DLV - user_type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "user_type"
+     }
+    ]
+   },
+   {
+    "variableId": "14",
+    "name": "DLV - customer_type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "customer_type"
+     }
+    ]
+   },
+   {
+    "variableId": "15",
+    "name": "DLV - traffic_type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "traffic_type"
+     }
+    ]
+   },
+   {
+    "variableId": "16",
+    "name": "DLV - ecommerce",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ecommerce"
+     }
+    ]
+   },
+   {
+    "variableId": "17",
+    "name": "DLV - chat form type",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "form"
+     }
+    ]
+   },
+   {
+    "variableId": "18",
+    "name": "DLV - ep.link_url",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.link_url"
+     }
+    ]
+   },
+   {
+    "variableId": "19",
+    "name": "DLV - ep.link_text",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.link_text"
+     }
+    ]
+   },
+   {
+    "variableId": "20",
+    "name": "DLV - ep.click_location",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.click_location"
+     }
+    ]
+   },
+   {
+    "variableId": "21",
+    "name": "DLV - ep.chat_trigger",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.chat_trigger"
+     }
+    ]
+   },
+   {
+    "variableId": "22",
+    "name": "DLV - ep.chip_text",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.chip_text"
+     }
+    ]
+   },
+   {
+    "variableId": "23",
+    "name": "DLV - ep.message_number",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.message_number"
+     }
+    ]
+   },
+   {
+    "variableId": "24",
+    "name": "DLV - ep.item_name",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.item_name"
+     }
+    ]
+   },
+   {
+    "variableId": "25",
+    "name": "DLV - ep.item_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.item_id"
+     }
+    ]
+   },
+   {
+    "variableId": "26",
+    "name": "DLV - ep.button_text",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.button_text"
+     }
+    ]
+   },
+   {
+    "variableId": "27",
+    "name": "DLV - ep.form_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.form_id"
+     }
+    ]
+   },
+   {
+    "variableId": "28",
+    "name": "DLV - ep.form_name",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.form_name"
+     }
+    ]
+   },
+   {
+    "variableId": "29",
+    "name": "DLV - ep.lead_source",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.lead_source"
+     }
+    ]
+   },
+   {
+    "variableId": "30",
+    "name": "DLV - ep.method",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.method"
+     }
+    ]
+   },
+   {
+    "variableId": "31",
+    "name": "DLV - ep.error_message",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.error_message"
+     }
+    ]
+   },
+   {
+    "variableId": "32",
+    "name": "DLV - ep.offer_name",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.offer_name"
+     }
+    ]
+   },
+   {
+    "variableId": "33",
+    "name": "DLV - ep.offer_action",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.offer_action"
+     }
+    ]
+   },
+   {
+    "variableId": "34",
+    "name": "DLV - ep.search_term",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.search_term"
+     }
+    ]
+   },
+   {
+    "variableId": "35",
+    "name": "GA4 - Shared event settings",
+    "type": "gtes",
+    "parameter": [
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "page_type"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - page_type}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "traffic_type"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - traffic_type}}"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "LIST",
+      "key": "userProperties",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "name",
+          "value": "user_type"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "value",
+          "value": "{{DLV - user_type}}"
+         }
+        ]
+       },
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "name",
+          "value": "customer_type"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "value",
+          "value": "{{DLV - customer_type}}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "variableId": "90",
+    "name": "DLV - slcf",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "slcf"
+     }
+    ]
+   },
+   {
+    "variableId": "91",
+    "name": "DLV - ep.event_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "ep.event_id"
+     }
+    ]
+   }
+  ],
+  "builtInVariable": [
+   {
+    "type": "PAGE_URL",
+    "name": "Page URL"
+   },
+   {
+    "type": "PAGE_HOSTNAME",
+    "name": "Page Hostname"
+   },
+   {
+    "type": "PAGE_PATH",
+    "name": "Page Path"
+   },
+   {
+    "type": "REFERRER",
+    "name": "Referrer"
+   },
+   {
+    "type": "EVENT",
+    "name": "Event"
+   },
+   {
+    "type": "SCROLL_DEPTH_THRESHOLD",
+    "name": "Scroll Depth Threshold"
+   },
+   {
+    "type": "SCROLL_DEPTH_UNITS",
+    "name": "Scroll Depth Units"
+   },
+   {
+    "type": "SCROLL_DEPTH_DIRECTION",
+    "name": "Scroll Direction"
+   }
+  ]
+ }
+}
